@@ -1,10 +1,10 @@
 # My Custom Skills
 
-皮克Pixel（[vnipanda.xyz](https://vnipanda.xyz/)）日常使用的自研与深度定制 Agent Skills 集合，适用于 Codex CLI、Antigravity、Claude Code 等支持 `SKILL.md` 规范的 AI 编程与创作助手。
+皮克Pixel（[vnipanda.xyz](https://vnipanda.xyz/)）日常主力使用的 Agent Skills 集合，适用于 Codex CLI、Antigravity、Claude Code 等支持 `SKILL.md` 规范的 AI 编程与创作助手。
 
 > 仓库内所有技能均已脱敏（不包含服务器 IP、私钥、API Token 或本机绝对路径）；个人服务器真实运维配置托管在独立的私有仓库中。
 
-## 技能目录（共 13 个）
+## 技能目录（共 11 个主力 Skill）
 
 ### 1. 开发与部署 (`skills/dev-ops/`)
 | Skill | 说明 |
@@ -20,16 +20,16 @@
 | [`xiaohongshu-images-skill`](skills/writing/xiaohongshu-images-skill/SKILL.md) | 将 Markdown / HTML 渲染为小红书 3:4 比例图文卡片 |
 | [`wechat-article-formatter-skill`](skills/writing/wechat-article-formatter-skill/SKILL.md) | 将 Markdown 转为微信公众号排版 HTML，支持自动传图 |
 
-### 3. AI 视频与视觉 (`skills/video/`)
+### 3. AI 短片与视觉 (`skills/video/`)
+当前主力短片工作流（剧本精修 + KSR 导演/参考图/MJ/Seedance 四件套）：
+
 | Skill | 说明 |
 | --- | --- |
 | [`script-polish`](skills/video/script-polish/SKILL.md) | 影视/短剧剧本去 AI 味精修，强化可表演动作、人物专属对白与潜台词 |
-| [`video-plan`](skills/video/video-plan/SKILL.md) | 短视频、Vlog 与短片的时长、节奏、分场与脚本规划 |
-| [`video-character-design`](skills/video/video-character-design/SKILL.md) | 角色设定文档与角色三视图/设定表提示词规范 |
-| [`video-storyboard`](skills/video/video-storyboard/SKILL.md) | 分镜图与逐镜视频生成提示词脚本编写 |
-| [`video-poster-design`](skills/video/video-poster-design/SKILL.md) | 电影感海报概念设计与提示词输出 |
-| [`create-celestial-tiangong`](skills/video/create-celestial-tiangong/SKILL.md) | 东方天宫、浮空仙界、巨物尺度仙侠建筑图像/视频提示词与分镜 |
-| [`soviet-storybook-grotesque`](skills/video/soviet-storybook-grotesque/SKILL.md) | 将照片转绘为复古苏式/东欧怪诞儿童绘本风格 |
+| [`director-advisor`](skills/video/director-advisor/SKILL.md) | KSR 导演顾问：从剧本/调度设计完整镜头表，逐镜说明叙事理由、节拍节奏与空间关系 |
+| [`ai-drama-reference-art`](skills/video/ai-drama-reference-art/SKILL.md) | KSR 参考图提示词：编写角色四宫格、场景九宫格参考图提示词及一致性规范 |
+| [`ksrmj`](skills/video/ksrmj/SKILL.md) | KSR Midjourney 提示词系统：定调图、场景底图、海报与视效中英文提示词 |
+| [`seedance-clip-writer`](skills/video/seedance-clip-writer/SKILL.md) | KSR Seedance 2.5 CLIP 提示词：将已定分镜与资产转为视频生成提示词并支持定点修复 |
 
 ## 一键安装 / 换机同步
 
@@ -50,5 +50,5 @@ chmod +x scripts/install.sh
 
 ## 说明
 
-- 第三方公开技能（如飞书 `lark-*`、小云雀 `xyq-*`、`hyperframes`、`playwright`、`vercel-deploy`、小红书官方小工具 CLI 技能等）建议直接通过各自官方源安装，不重复收录在本仓库。
+- 第三方通用平台技能（如飞书 `lark-*`、小云雀 `xyq-*`、`hyperframes`、`playwright`、`vercel-deploy`、小红书官方小工具 CLI 技能等）建议直接通过各自官方源安装，不重复收录在本仓库。
 - 涉及真实服务器 IP 与生产配置的运维工作区已单独存放在私有仓库中。
