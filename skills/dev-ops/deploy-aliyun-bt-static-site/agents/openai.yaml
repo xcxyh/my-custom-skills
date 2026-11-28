@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aliyun Static Deploy"
+  short_description: "Deploy static sites to Aliyun BaoTa Nginx"
+  default_prompt: "Use $deploy-aliyun-bt-static-site to deploy this frontend to an Aliyun BaoTa Nginx subdomain with HTTPS."

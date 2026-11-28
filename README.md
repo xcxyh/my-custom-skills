@@ -1,192 +1,54 @@
 # My Custom Skills
 
-自定义技能集合 - 为 Clawdbot / Claude AI 提供扩展功能的技能库。
+皮克Pixel（[vnipanda.xyz](https://vnipanda.xyz/)）日常使用的自研与深度定制 Agent Skills 集合，适用于 Codex CLI、Antigravity、Claude Code 等支持 `SKILL.md` 规范的 AI 编程与创作助手。
 
-## 简介
+> 仓库内所有技能均已脱敏（不包含服务器 IP、私钥、API Token 或本机绝对路径）；个人服务器真实运维配置托管在独立的私有仓库中。
 
-本项目包含多个自定义技能，用于扩展 AI 助手的能力，包括记忆可视化、网络搜索、图片生成和视频生成等功能。
+## 技能目录（共 13 个）
 
-## 技能列表
+### 1. 开发与部署 (`skills/dev-ops/`)
+| Skill | 说明 |
+| --- | --- |
+| [`codex-delegate`](skills/dev-ops/codex-delegate/SKILL.md) | 把确定性编码、重构、单测任务非交互委派给本机 Codex CLI 执行，并做 diff 审查与校验 |
+| [`deploy-aliyun-bt-static-site`](skills/dev-ops/deploy-aliyun-bt-static-site/SKILL.md) | 阿里云 ECS + 宝塔 Nginx 静态前端部署、子域名 vhost 模板与 Let's Encrypt ACME 签发流程（脱敏通用版） |
 
-### 🧠 Memory Viz
+### 2. 写作与发布 (`skills/writing/`)
+| Skill | 说明 |
+| --- | --- |
+| [`humanizer-zh`](skills/writing/humanizer-zh/SKILL.md) | 检测并去除中文文本中的 AI 写作痕迹，改写成口语化、结论先行的作者本人风格 |
+| [`upload-blog-images`](skills/writing/upload-blog-images/SKILL.md) | 博客图片压缩转 WebP、内容哈希命名、推送 GitHub 图床并返回不可变 jsDelivr 链接 |
+| [`xiaohongshu-images-skill`](skills/writing/xiaohongshu-images-skill/SKILL.md) | 将 Markdown / HTML 渲染为小红书 3:4 比例图文卡片 |
+| [`wechat-article-formatter-skill`](skills/writing/wechat-article-formatter-skill/SKILL.md) | 将 Markdown 转为微信公众号排版 HTML，支持自动传图 |
 
-街溜子记忆可视化插件 - 一个优雅的 Web 界面，用于查看和管理 AI 的记忆文件。
+### 3. AI 视频与视觉 (`skills/video/`)
+| Skill | 说明 |
+| --- | --- |
+| [`script-polish`](skills/video/script-polish/SKILL.md) | 影视/短剧剧本去 AI 味精修，强化可表演动作、人物专属对白与潜台词 |
+| [`video-plan`](skills/video/video-plan/SKILL.md) | 短视频、Vlog 与短片的时长、节奏、分场与脚本规划 |
+| [`video-character-design`](skills/video/video-character-design/SKILL.md) | 角色设定文档与角色三视图/设定表提示词规范 |
+| [`video-storyboard`](skills/video/video-storyboard/SKILL.md) | 分镜图与逐镜视频生成提示词脚本编写 |
+| [`video-poster-design`](skills/video/video-poster-design/SKILL.md) | 电影感海报概念设计与提示词输出 |
+| [`create-celestial-tiangong`](skills/video/create-celestial-tiangong/SKILL.md) | 东方天宫、浮空仙界、巨物尺度仙侠建筑图像/视频提示词与分镜 |
+| [`soviet-storybook-grotesque`](skills/video/soviet-storybook-grotesque/SKILL.md) | 将照片转绘为复古苏式/东欧怪诞儿童绘本风格 |
 
-**功能特性：**
-- 📁 文件浏览 - 查看 memory 目录下的所有文件
-- 📝 内容预览 - 支持 Markdown 和 JSON 格式
-- ✏️ 文件编辑 - 可编辑核心配置文件
-- 🎨 优雅界面 - 深色主题
-- 🔄 实时更新 - 自动刷新显示最新修改时间
-
-**技术栈：** Node.js + Express + HTML5 + Tailwind CSS
-
-**访问地址：** http://localhost:3001
-
----
-
-### 🔍 Web Search
-
-使用火山引擎融合信息搜索 API 进行网络搜索，支持网页搜索、图片搜索和 AI 总结搜索。
-
-**搜索类型：**
-- **Web 搜索** - 返回网页标题、摘要、链接
-- **Web 总结搜索** - 提供 AI 总结的搜索结果
-- **图片搜索** - 返回图片信息
-
-**API：** https://open.feedcoopapi.com/search_api/web_search
-
----
-
-### 🖼️ Image Generate
-
-使用内置 Python 脚本生成图片。
-
-**使用方法：**
-```bash
-python scripts/image_generate.py "一只可爱的猫"
-```
-
-**认证：** 支持通过环境变量配置 `MODEL_IMAGE_API_KEY` 或 `ARK_API_KEY`
-
----
-
-### 🎬 Video Generate
-
-使用 Python 脚本生成视频，支持通过首帧图片控制视频起始画面。
-
-**使用方法：**
-```bash
-# 纯文本生成
-python scripts/video_generate.py "cat.mp4" "一只可爱的猫"
-
-# 带首帧图片生成
-python scripts/video_generate.py "dog_run.mp4" "一只小狗在草地上奔跑" "https://example.com/dog_start.png"
-```
-
-**认证：** 支持通过环境变量配置 `MODEL_VIDEO_API_KEY` 或 `ARK_API_KEY`
-
----
-
-### 🎙️ Feishu Offline Voice
-
-使用 Microsoft Edge-TTS 本地生成 Telegram 和飞书的语音消息。完全离线工作，零成本。
-
-**功能特性：**
-- 🔒 完全本地化 - 无需云 API 令牌（OpenAI/Google/Azure 免费用）
-- 🎯 零成本 - 使用免费的 Edge-TTS，无限制使用
-- 🗣️ 高质量语音 - 默认使用 zh-CN-XiaoxiaoNeural
-- 📱 多平台支持 - 支持 Telegram OGG 格式 + 飞书音频
-- 🇨🇳 中文优化 - 自动清理中文标点和 Markdown 格式
-- ⚠️ 时长限制 - 最大 60 秒，超长文本需分段或总结
-
-**依赖要求：**
-```bash
-# Edge-TTS
-pip install edge-tts
-
-# FFmpeg（Debian/Ubuntu）
-apt install ffmpeg
-
-# Pydub（用于 OGG 转换）
-pip install pydub
-```
-
-**使用方法：**
-```bash
-# 生成原始音频
-edge-tts --voice zh-CN-XiaoxiaoNeural --rate=+5% --text "你好，这是测试" --write-media raw.mp3
-
-# 转换为 Telegram/飞书 OGG 格式
-python3 -c "
-from pydub import AudioSegment
-audio = AudioSegment.from_mp3('raw.mp3')
-audio.export('voice.ogg', format='ogg', codec='libopus', parameters=['-b:a', '48k', '-ar', '48000'])
-"
-```
-
-**可用语音：**
-```bash
-edge-tts --list-voices | grep zh-CN
-```
-
-**推荐语音：**
-- `zh-CN-XiaoxiaoNeural` — 女性，温暖（默认）
-- `zh-CN-YunxiNeural` — 男性，专业
-- `zh-CN-XiaoyiNeural` — 女性，年轻
-
----
-
-## 目录结构
-
-```
-my-custom-skills/
-├── memory-viz/              # 记忆可视化插件
-│   ├── SKILL.md            # 技能说明
-│   ├── README.md           # 详细文档
-│   ├── scripts/            # 启动/停止脚本
-│   └── assets/www/         # Web 界面
-├── web-search/             # 网络搜索技能
-│   ├── SKILL.md            # 技能说明
-│   └── scripts/            # Python 脚本
-├── image-generate/         # 图片生成技能
-│   ├── SKILL.md            # 技能说明
-│   └── scripts/            # Python 脚本
-├── video-generate/         # 视频生成技能
-│   ├── SKILL.md            # 技能说明
-│   └── scripts/            # Python 脚本
-└── feishu-offline-voice/   # 飞书离线语音技能
-    └── SKILL.md            # 技能说明
-```
-
-## 环境要求
-
-### Memory Viz
-- Node.js >= 14
-- npm 或 yarn
-
-### 其他技能
-- Python >= 3.8
-- 相关 API Key 配置（Web Search, Image/Video Generate）
-
-### Feishu Offline Voice
-- Python >= 3.8
-- `pip install edge-tts pydub`
-- FFmpeg（系统依赖）
-
-## 快速开始
-
-### Memory Viz
+## 一键安装 / 换机同步
 
 ```bash
-# 启动服务
-cd memory-viz
-bash scripts/start.sh
+chmod +x scripts/install.sh
 
-# 访问
-# http://localhost:3001
+# 预览将安装的目录（不实际写入）
+./scripts/install.sh all --dry-run
+
+# 同步到 ~/.codex/skills 与 ~/.gemini/config/skills
+./scripts/install.sh all
+
+# 或按需单独安装到某个工具目录
+./scripts/install.sh codex
+./scripts/install.sh gemini
+./scripts/install.sh agents
 ```
 
-### Web Search
+## 说明
 
-配置 API Key 后即可使用，无需额外启动。
-
-### Image Generate / Video Generate
-
-```bash
-cd image-generate  # 或 video-generate
-python scripts/image_generate.py "prompt"
-```
-
-## 配置说明
-
-大多数技能需要配置相应的 API Key 或依赖：
-
-- **Web Search:** 火山引擎融合信息搜索 API Key
-- **Image Generate:** `MODEL_IMAGE_API_KEY` 或 `ARK_API_KEY`
-- **Video Generate:** `MODEL_VIDEO_API_KEY` 或 `ARK_API_KEY`
-- **Feishu Offline Voice:** Edge-TTS + FFmpeg + pydub（无需 API Key）
-
-## 许可证
-
-MIT License
+- 第三方公开技能（如飞书 `lark-*`、小云雀 `xyq-*`、`hyperframes`、`playwright`、`vercel-deploy`、小红书官方小工具 CLI 技能等）建议直接通过各自官方源安装，不重复收录在本仓库。
+- 涉及真实服务器 IP 与生产配置的运维工作区已单独存放在私有仓库中。
